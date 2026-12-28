@@ -1,4 +1,3 @@
-
 package com.example.myapplication;
 import android.content.Context;
 import android.database.Cursor;
@@ -57,38 +56,34 @@ public class dbHelper extends SQLiteOpenHelper {
                 new Object[]{name, id, today, due});
     }
 
-    public String query1(String id, String date) {
-        return run("SELECT Firstname, Surname FROM loans WHERE equipment_id = ? "
-                + "AND date_borrowed <= ? "
-                + "AND (date_returned IS NULL OR date_returned >= ?)", id, date, date);
+    public String query1() {
+        return run("SELECT equipment_id, Firstname, Surname, status FROM loans WHERE equipment_id = 'tablet02'");
     }
 
-    public String query2(String date) {
-        return run("SELECT equipment_id FROM loans WHERE date_borrowed <= ? "
-                + "AND (date_returned IS NULL OR date_returned > ?) "
-                + "ORDER BY equipment_id", date, date);
+    public String query2() {
+        return run("SELECT equipment_id, Firstname, Surname, status FROM loans WHERE status = 'out'");
     }
 
-    public String query3(String month) {
+    public String query3() {
         return run("SELECT equipment_id, Firstname, Surname, due_date FROM loans "
-                + "WHERE substr(due_date, 1, 7) = ? AND date_returned IS NULL", month);
+                + "WHERE substr(due_date, 1, 7) = '2026-04' AND date_returned IS NULL");
     }
 
     private String run(String sql, String... values) {
-    Cursor c = getReadableDatabase().rawQuery(sql, values);
-    String text = "";
+        Cursor c = getReadableDatabase().rawQuery(sql, values);
+        String text = "";
 
-    while (c.moveToNext()) {
-    for (int i = 0; i < c.getColumnCount(); i++) {
-    text += c.getString(i) + " ";
-     }
-    text += "\n";
-      }
+        while (c.moveToNext()) {
+            for (int i = 0; i < c.getColumnCount(); i++) {
+                text += c.getString(i) + " ";
+            }
+            text += "\n";
+        }
 
-    c.close();
-    return text.isEmpty() ? "No results" : text.trim();
+        c.close();
+        return text.isEmpty() ? "No results" : text.trim();
 
-     }
+    }
 
 
     public String search(String keyword) {
@@ -107,3 +102,4 @@ public class dbHelper extends SQLiteOpenHelper {
         );
     }
 }
+
