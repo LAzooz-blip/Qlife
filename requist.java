@@ -6,29 +6,24 @@ import android.widget.TextView;
 import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class Qury extends AppCompatActivity {
+public class Query extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         // Connect Java to XML
-        setContentView(R.layout.query_activty);
+        setContentView(R.layout.query);
 
         // Connect to the database
         dbHelper db = new dbHelper(this);
 
-        // Connect XML input fields
-        EditText equipBox = findViewById(R.id.equipBox);
-        EditText dateBox = findViewById(R.id.dateBox);
-        EditText monthBox = findViewById(R.id.monthBox);
-
         // Connect SearchBox and search button
-        EditText SearchBox = findViewById(R.id.SerchBox);
-        Button searchButton = findViewById(R.id.searchButton);
+        EditText SearchBox = findViewById(R.id.SearchBox);
+        Button searchButton = findViewById(R.id.SearchButton);
 
         // Connect results TextView
-        TextView resultsText = findViewById(R.id.resultsText);
+        TextView resultsText = findViewById(R.id.ResultView);
 
         // Search function
         searchButton.setOnClickListener(v -> {
@@ -42,31 +37,19 @@ public class Qury extends AppCompatActivity {
         });
 
         // Query 1
-        findViewById(R.id.q1Button).setOnClickListener(v ->
-                resultsText.setText(
-                        db.query1(
-                                equipBox.getText().toString().trim(),
-                                dateBox.getText().toString().trim()
-                        )
-                )
+        findViewById(R.id.QueryButton1).setOnClickListener(v ->
+                resultsText.setText("Who had it? (tablet02):\n" + db.query1())
         );
 
         // Query 2
-        findViewById(R.id.q2Button).setOnClickListener(v ->
-                resultsText.setText(
-                        db.query2(
-                                dateBox.getText().toString().trim()
-                        )
-                )
+        findViewById(R.id.QueryButton2).setOnClickListener(v ->
+                resultsText.setText("What was out? (Currently out):\n" + db.query2())
         );
 
         // Query 3
-        findViewById(R.id.q3Button).setOnClickListener(v ->
-                resultsText.setText(
-                        db.query3(
-                                monthBox.getText().toString().trim()
-                        )
-                )
+        findViewById(R.id.QueryButton3).setOnClickListener(v ->
+                resultsText.setText("What is due this month? (April 2026):\n" + db.query3())
         );
     }
 }
+
