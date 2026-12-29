@@ -1,0 +1,9 @@
+<activity
+   android:name=".Query"
+   android:exported="false" />
+<activity
+   android:name=".Details"
+   android:exported="false" />
+
+
+implementaion 'com.google.android.gms:play-services-code-scanner:16.1.0'
